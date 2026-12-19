@@ -1,0 +1,19 @@
+APP := dist/SessionDock.app
+
+.PHONY: app test clean
+
+app:
+	swift build -c release
+	rm -rf $(APP)
+	mkdir -p $(APP)/Contents/MacOS $(APP)/Contents/Resources
+	cp .build/release/SessionDock $(APP)/Contents/MacOS/
+	cp Support/Info.plist $(APP)/Contents/
+	cp Support/AppIcon.icns $(APP)/Contents/Resources/
+	codesign --force --sign - $(APP)
+	@echo "Built $(APP)"
+
+test:
+	swift test
+
+clean:
+	rm -rf .build dist
