@@ -6,9 +6,11 @@ SessionDock is a Mac app that shows your Claude Code sessions in one window. Pic
 
 I built it because my sessions were spread across several folders and more than one Claude account. Finding the right one meant guessing which folder to `cd` into before running `claude --resume`.
 
-![SessionDock showing a list of sessions, with the details of one session on the right](docs/screenshot.png)
-
-[Watch the 20-second demo](docs/demo.mp4)
+<p align="center">
+  <a href="https://github.com/ChakriOriginals/SessionDock/raw/main/docs/demo.mp4">
+    <img src="docs/demo.gif" width="720" alt="SessionDock in 21 seconds: see every Claude Code session in one window, search for one, and press Resume to open it in the right folder">
+  </a>
+</p>
 
 ## What it does
 
