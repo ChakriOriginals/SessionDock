@@ -92,6 +92,24 @@ private func prompt(_ text: String, extra: String = "") -> String {
         #expect(parse(prompt("Hi"), error).messageCount == 1)
     }
 
+    /// The server refused the conversation itself, for example because of a file in it, so every new message fails too.
+    @Test func knowsWhetherTheConversationWasRejected() {
+        func error(_ fields: String) -> String {
+            #"{"type":"assistant","isApiErrorMessage":true,\#(fields),"message":{"id":"2","content":[{"type":"text","text":"API Error"}]}}"#
+        }
+        let reply = #"{"type":"assistant","message":{"id":"1","content":[{"type":"text","text":"Hi"}]}}"#
+        let rejected = error(#""error":"unknown","apiErrorStatus":400"#)
+        #expect(!parse(prompt("a"), reply).isRejected)
+        #expect(parse(prompt("a"), reply, prompt("b"), rejected).isRejected)
+        #expect(parse(prompt("a"), rejected, prompt("again")).isRejected)
+        #expect(!parse(prompt("a"), rejected, prompt("again"), reply).isRejected)
+        #expect(parse(prompt("a"), error(#""error":"invalid_request""#)).isRejected)
+        #expect(!parse(prompt("a"), reply, error(#""isSidechain":true,"apiErrorStatus":400"#)).isRejected)
+        // These go away without changing the conversation.
+        #expect(!parse(prompt("a"), error(#""error":"rate_limit","apiErrorStatus":429"#)).isRejected)
+        #expect(!parse(prompt("a"), error(#""error":"authentication_failed""#)).isRejected)
+    }
+
     @Test func desktopSessionIsNotATerminalSession() {
         #expect(!parse(prompt("a", extra: #","entrypoint":"claude-desktop""#)).startedInTerminal)
         #expect(parse(prompt("a")).startedInTerminal, "Unknown origin must stay visible")

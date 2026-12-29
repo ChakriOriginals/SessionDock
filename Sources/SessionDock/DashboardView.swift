@@ -156,6 +156,10 @@ private struct SessionTable: View {
                     if session.metadata.isPinned {
                         Image(systemName: "pin.fill").foregroundStyle(.secondary).accessibilityLabel("Pinned")
                     }
+                    if session.file.transcript.isRejected {
+                        Image(systemName: "exclamationmark.bubble.fill").foregroundStyle(.red)
+                            .accessibilityLabel("Stuck on an error").help("Stuck on an error: the server rejected this conversation")
+                    }
                     Text(session.title).help(session.title)
                 }
             }

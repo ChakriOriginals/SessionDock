@@ -57,6 +57,8 @@ Double-click a session to resume it, or select it and press ⌘↩. Press ⌘N t
 
 If a session's folder has been moved or deleted, the session gets a yellow triangle and won't start. Choose **Locate Folder…** to show SessionDock where the folder is now. If a session is already open, the app asks before opening it a second time, because two copies can mix up the conversation.
 
+A red bubble means the server rejected the conversation, often because of a file in it, so new messages will fail too. Resume the session, press Esc twice in Claude Code and go back to before the error started.
+
 Sessions from the Claude desktop app and from `claude -p` are listed too. The filter button in the toolbar hides them.
 
 ## More than one account

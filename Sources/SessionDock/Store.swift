@@ -43,6 +43,9 @@ struct Store: Sendable {
                 """)
             try db.execute(sql: "DELETE FROM cachedFile")
         }
+        migrator.registerMigration("v4: transcripts know if they were rejected") { db in
+            try db.execute(sql: "DELETE FROM cachedFile")
+        }
         return migrator
     }
 

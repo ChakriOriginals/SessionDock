@@ -25,6 +25,11 @@ struct SessionDetailView: View {
                         .foregroundStyle(.orange)
                     Button("Locate Folder…") { model.offerToLocateFolder(of: session) }
                 }
+                if session.file.transcript.isRejected {
+                    Label("The server rejected this conversation, so new messages will fail too. After you resume it, press Esc twice and go back to before the error started.",
+                          systemImage: "exclamationmark.bubble.fill")
+                        .foregroundStyle(.red)
+                }
                 HStack {
                     Button("Resume", systemImage: "play.fill") { model.resume(session) }
                         .buttonStyle(.borderedProminent)

@@ -16,6 +16,9 @@ struct Transcript: Codable, Equatable, Sendable {
     /// The first model that answered and is not one of Anthropic's. Set when a wrapper such as `claude-work` ran it.
     private(set) var otherModel: String?
 
+    /// The server refused the whole conversation, so any new message fails the same way. Limits and expired logins don't count.
+    private(set) var isRejected = false
+
     private var cwdMatchesFolder = false
     private var customTitle: String?
     private var automaticTitle: String?
@@ -95,6 +98,10 @@ struct Transcript: Codable, Equatable, Sendable {
         if otherModel == nil, let model = (record["message"] as? [String: Any])?["model"] as? String,
            !model.contains("claude"), model != "<synthetic>" {
             otherModel = model
+        }
+        if record["type"] as? String == "assistant", record["isSidechain"] as? Bool != true {
+            isRejected = record["isApiErrorMessage"] as? Bool == true
+                && (record["error"] as? String == "invalid_request" || [400, 413].contains(record["apiErrorStatus"] as? Int))
         }
         guard let message = Self.message(in: record) else { return }
 
